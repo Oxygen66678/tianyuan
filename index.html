@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>田源 - 个人简历</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --border: #e5e7eb;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-light: #93c5fd;
+            --secondary: #34d399;
+            --accent: #fbbf24;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --bg: #111827;
+            --bg-secondary: #1f2937;
+            --border: #374151;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --card-bg: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%233b82f6' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-highlight {
+            background: var(--gradient);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .skills-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Highlights Section */
+        .highlights {
+            padding: 80px 0;
+            background: var(--bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .highlight-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .highlight-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .highlight-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .experience-date {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .experience-points {
+            list-style: none;
+        }
+
+        .experience-points li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .experience-points li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 80px 0;
+            background: var(--bg);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            flex: 1;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-level {
+            width: 120px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .skill-percent {
+            width: 40px;
+            text-align: right;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Education & Certificates */
+        .education {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.3s;
+            margin-left: 80px;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -55px;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--bg-secondary);
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: -180px;
+            top: 2rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            width: 100px;
+            text-align: right;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+            .timeline:before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                margin-left: 60px;
+            }
+
+            .timeline-item:before {
+                left: -45px;
+            }
+
+            .timeline-date {
+                position: static;
+                text-align: left;
+                margin-bottom: 0.5rem;
+                width: auto;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-controls,
+            .contact-buttons,
+            .skills-badges,
+            .back-to-top {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .highlight-card,
+            .experience-card,
+            .skill-category,
+            .timeline-item {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .tab-btn {
+                border: 1px solid #ddd;
+            }
+
+            .tab-btn.active {
+                background: #f0f0f0;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo">田源</div>
+            <ul class="nav-links">
+                <li><a href="#highlights" class="active">亮点成果</a></li>
+                <li><a href="#experience">校园经历</a></li>
+                <li><a href="#skills">个人技能</a></li>
+                <li><a href="#education">教育荣誉</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="btn btn-outline" id="themeToggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="btn btn-primary" id="printBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <path d="M6 14h12v8H6z"/>
+                    </svg>
+                    打印简历
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>田源</h1>
+            <div class="hero-subtitle">
+                北京市第九中学优秀毕业生 | 高考总分<span class="hero-highlight">591分</span> | 连续四年担任班长 | 学生会骨干成员
+            </div>
+            <div class="contact-buttons">
+                <div class="badge badge-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    共青团员
+                </div>
+                <div class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    北京市第九中学
+                </div>
+                <div class="badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    区级/市级三好学生
+                </div>
+            </div>
+            <div class="skills-badges">
+                <span class="badge">领导能力</span>
+                <span class="badge">组织协调</span>
+                <span class="badge">竹笛七级</span>
+                <span class="badge">书法六级</span>
+                <span class="badge">理科思维</span>
+                <span class="badge">活动策划</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="highlights" id="highlights">
+        <div class="container">
+            <h2 class="section-title">亮点成果</h2>
+            <div class="highlight-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="highlight-number">591</div>
+                    <div class="highlight-text">高考总分</div>
+                    <div class="highlight-text">数学126 | 语文98 | 英语118</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="highlight-number">4年</div>
+                    <div class="highlight-text">连续担任班长</div>
+                    <div class="highlight-text">初中三年 + 高中一年</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="highlight-number">10+</div>
+                    <div class="highlight-text">组织校园活动</div>
+                    <div class="highlight-text">话剧展演、英文歌曲大赛等</div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </div>
+                    <div class="highlight-number">8项</div>
+                    <div class="highlight-text">荣誉证书</div>
+                    <div class="highlight-text">市级、区级、校级奖项</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tabs-section" id="experience">
+        <div class="container">
+            <h2 class="section-title">校园经历</h2>
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="leadership">领导经历</button>
+                <button class="tab-btn" data-tab="activities">活动组织</button>
+                <button class="tab-btn" data-tab="student-union">学生会工作</button>
+            </div>
+            
+            <div class="tab-content active" id="leadership-tab">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">班长</div>
+                            <div class="experience-company">北京市第九中学</div>
+                        </div>
+                        <div class="experience-date">2019年9月 - 2023年6月</div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>初中连续三年担任班长职务，建立良好的师生沟通桥梁，协助老师管理班级日常事务</li>
+                        <li>高中继续担任班长一年，组织班级学习小组，促进同学间的学术交流与合作</li>
+                        <li>协调班级内部关系，处理同学间矛盾，营造积极向上的班级氛围</li>
+                        <li>组织班级参加学校各项活动，带领班级多次获得"文明班级"荣誉称号</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content" id="activities-tab">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">话剧展演总策划</div>
+                            <div class="experience-company">北京市第九中学校园艺术节</div>
+                        </div>
+                        <div class="experience-date">2022年10月 - 2022年12月</div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>全面负责话剧展演的策划与组织工作，从剧本选择到演员选拔全程参与</li>
+                        <li>协调排练时间，组织30余名参演同学进行为期两个月的系统排练</li>
+                        <li>负责舞台设计、灯光音响协调等幕后工作，确保演出效果</li>
+                        <li>最终演出获得师生一致好评，被评为当届艺术节最受欢迎节目</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">英文歌曲大赛组织者</div>
+                            <div class="experience-company">北京市第九中学英语教研组</div>
+                        </div>
+                        <div class="experience-date">2022年3月 - 2022年5月</div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>策划并组织全校英文歌曲大赛，吸引50余名选手报名参与</li>
+                        <li>设计比赛流程和评分标准，邀请英语教师组成专业评委团</li>
+                        <li>负责活动现场的统筹协调，确保比赛顺利进行</li>
+                        <li>活动有效提升了同学们对英语学习的兴趣，获得教务处特别表扬</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content" id="student-union-tab">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">纪检部干事</div>
+                            <div class="experience-company">北京市第九中学学生会</div>
+                        </div>
+                        <div class="experience-date">2021年9月 - 2023年6月</div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>初中担任临时学生会成员，高中正式加入学生会纪检部</li>
+                        <li>负责检查各班早读、课间操、自习课纪律情况，维护校园秩序</li>
+                        <li>参与制定和完善学生会纪检条例，提高检查工作的规范性和公平性</li>
+                        <li>协助组织大型活动的秩序维护工作，如运动会、文艺汇演等</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">个人技能</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        领导与组织能力
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">团队领导</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 90%"></div></div>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">活动策划</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 85%"></div></div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">沟通协调</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 88%"></div></div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">问题解决</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 82%"></div></div>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        学术能力
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">数学思维</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 92%"></div></div>
+                            <span class="skill-percent">92%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">理科综合</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 83%"></div></div>
+                            <span class="skill-percent">83%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">英语能力</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 80%"></div></div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">语文表达</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 78%"></div></div>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        才艺特长
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">竹笛演奏</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 85%"></div></div>
+                            <span class="skill-percent">七级</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">书法</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 80%"></div></div>
+                            <span class="skill-percent">六级</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">艺术鉴赏</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 75%"></div></div>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">表演能力</span>
+                            <div class="skill-level"><div class="skill-fill" style="width: 70%"></div></div>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education" id="education">
+        <div class="container">
+            <h2 class="section-title">教育背景 & 荣誉证书</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年6月</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">北京市第九中学</div>
+                            <div class="experience-company">高中毕业 | 高考总分591</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>高考成绩：语文98，数学126，英语118，物理82，化学82，生物85</li>
+                        <li>在校期间担任班长、学生会纪检部干事，组织多项校园活动</li>
+                        <li>获得区级三好学生、优秀班干部等荣誉称号</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年11月</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">市级三好学生</div>
+                            <div class="experience-company">北京市教育委员会</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>表彰在德智体美劳各方面的优异表现</li>
+                        <li>肯定在班级管理和校园活动中的突出贡献</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">竹笛七级证书</div>
+                            <div class="experience-company">中国民族管弦乐学会</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>通过中国民族管弦乐学会竹笛七级考试</li>
+                        <li>具备扎实的竹笛演奏技巧和音乐表现力</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023年</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">书法六级证书</div>
+                            <div class="experience-company">中国书法家协会</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>通过中国书法家协会书法六级考试</li>
+                        <li>擅长楷书、行书等书体，作品曾参展校级书法展</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2022年</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">双龙杯全国少儿书法大赛</div>
+                            <div class="experience-company">金奖 & 铜奖</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>荣获双龙杯全国少儿书法大赛金奖和铜奖</li>
+                        <li>在全国性书法比赛中展现出色的书法功底</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2022年</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">航天知识竞赛</div>
+                            <div class="experience-company">市级三等奖 & 区级一等奖</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>获得市级航天知识竞赛三等奖</li>
+                        <li>获得区级航天知识竞赛一等奖</li>
+                        <li>展现了对科技知识的浓厚兴趣和扎实积累</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2021-2023</div>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">校级荣誉</div>
+                            <div class="experience-company">北京市第九中学</div>
+                        </div>
+                    </div>
+                    <ul class="experience-points">
+                        <li>多次获得区三好学生和优秀班干部荣誉</li>
+                        <li>荣获文明礼仪之星、九中之星等校级称号</li>
+                        <li>连续四年被评为优秀学生干部</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 田源 - 个人简历 | 最后更新: 2024年1月</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </div>
+
+    <script>
+        // 简历数据
+        const resume = {
+            personalInfo: {
+                name: "田源",
+                title: "北京市第九中学优秀毕业生",
+                school: "北京市第九中学",
+                political: "共青团员",
+                birth: "2006年9月16日",
+                nation: "汉"
+            },
+            education: {
+                gaokao: {
+                    total: 591,
+                    subjects: {
+                        chinese: 98,
+                        math: 126,
+                        english: 118,
+                        physics: 82,
+                        chemistry: 82,
+                        biology: 85
+                    }
+                }
+            }
+        };
+
+        // 主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // 初始化主题
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // 打印功能
+        document.getElementById('printBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Tab切换功能
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // 更新按钮状态
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // 更新内容显示
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-tab`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // 平滑滚动和导航高亮
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            // 返回顶部按钮显示/隐藏
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // 导航高亮
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 返回顶部功能
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 导航链接点击事件
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // 如果是技能进度条，添加宽度动画
+                    if (entry.target.querySelector('.skill-fill')) {
+                        const skillFills = entry.target.querySelectorAll('.skill-fill');
+                        skillFills.forEach(fill => {
+                            const width = fill.style.width;
+                            fill.style.width = '0';
+                            setTimeout(() => {
+                                fill.style.width = width;
+                            }, 100);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // 观察需要动画的元素
+        document.querySelectorAll('.highlight-card, .experience-card, .skill-category, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // 技能进度条动画
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillFills = entry.target.querySelectorAll('.skill-fill');
+                    skillFills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0';
+                        setTimeout(() => {
+                            fill.style.width = width;
+                        }, 200);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.skill-category').forEach(el => {
+            skillObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
